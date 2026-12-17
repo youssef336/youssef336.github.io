@@ -807,8 +807,9 @@ kbd {
   width: 100%;
   height: auto;
   border-radius: 13px;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: 60% 40%;
 }
 .photo-card figcaption {
   display: flex;
