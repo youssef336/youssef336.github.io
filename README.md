@@ -17,8 +17,8 @@
 
 ## About
 
-A single static page (plain HTML and CSS, no framework, no build step, no JavaScript), deployed on GitHub Pages at [youssef336.github.io](https://youssef336.github.io) (the old Vercel link mirrors it).
-It follows the system light/dark theme and works from phone width up.
+A single static page (plain HTML, CSS and a little vanilla JavaScript; no framework, no build step), deployed on GitHub Pages at [youssef336.github.io](https://youssef336.github.io) (the old Vercel link mirrors it).
+Dark by default with a light/dark toggle, a `flutter run` boot intro, an interactive particle hero, a live-stream phone mockup, project filters, copy-to-install commands and a ⌘K / Ctrl K command palette. Works from phone width up and respects reduced motion.
 
 Sections: hero with CV download, experience, featured projects (Xspire / MysteryBag, Fruits Hub, StyleBox,
 Fashion Store), 12 open-source Flutter tools, more apps with APK downloads, skills, education and contact.

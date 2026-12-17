@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,6 +8,7 @@
       name="description"
       content="Youssef Belal, Flutter Developer in Cairo. Production experience on a social live-streaming app, 20+ Flutter apps and 12 open-source Flutter developer tools."
     />
+    <meta name="theme-color" content="#07090f" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Youssef Belal | Flutter Developer" />
     <meta
@@ -17,115 +18,198 @@
     <meta property="og:image" content="https://youssef336.github.io/images/profile.jpg" />
     <link rel="canonical" href="https://youssef336.github.io/" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script>
+      // Set the theme before the first paint so there is no flash.
+      (function () {
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.dataset.theme = t;
+        document.documentElement.classList.add('js');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && !sessionStorage.getItem('booted')) document.documentElement.classList.add('booting');
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
+    <div class="boot" id="boot" aria-hidden="true">
+      <div class="boot-term mono">
+        <p><span class="boot-prompt">~/youssef $</span> <span id="boot-cmd"></span><span class="caret"></span></p>
+        <div id="boot-out"></div>
+      </div>
+      <span class="boot-skip mono">click to skip</span>
+    </div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+    <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+
     <header class="site-header">
       <div class="container header-bar">
-        <a class="brand" href="#top">Youssef Belal</a>
-        <nav class="nav" aria-label="Sections">
+        <a class="brand" href="#top" aria-label="Youssef Belal, home">
+          <span class="brand-mark">YB</span>
+          <span>Youssef <span class="accent">Belal</span></span>
+        </a>
+        <nav class="nav" id="nav" aria-label="Sections">
+          <a href="#work">Work</a>
           <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
           <a href="#open-source">Open source</a>
           <a href="#skills">Skills</a>
           <a href="#roadmaps">Roadmaps</a>
-          <a href="#contact">Contact</a>
         </nav>
-        <a class="btn btn-small" href="cv/Youssef_Belal_CV.pdf" download>Download CV</a>
+        <div class="header-actions">
+          <button class="icon-btn kbd-btn" type="button" data-open-palette aria-label="Open quick search">
+            <kbd>⌘K</kbd>
+          </button>
+          <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch light or dark theme">
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm hide-sm" href="#contact">Let's talk</a>
+          <button class="icon-btn menu-btn" type="button" id="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
     <main id="top">
+      <!-- HERO -->
       <section class="hero container">
+        <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
         <div class="hero-copy">
-          <p class="eyebrow">Flutter Developer · Cairo, Egypt</p>
-          <h1>Hi, I'm Youssef. I build fast, clean Flutter apps for Android and iOS.</h1>
-          <p class="lead">
-            I work on a production social live-streaming app, and I've built 20+ Flutter apps
-            across e-commerce, AI, food-tech and fashion, plus open-source tools that help Flutter
-            teams ship faster and better apps.
+          <span class="pill reveal"><span class="dot"></span>Open to Flutter &amp; mobile roles</span>
+          <p class="eyebrow reveal"><span class="line"></span>Flutter Developer · Cairo, Egypt</p>
+          <h1 class="reveal">
+            I build
+            <span class="rotator" aria-live="polite"><span class="grad" id="rotator">live-streaming</span></span>
+            Flutter apps that ship.
+          </h1>
+          <p class="lead reveal">
+            Hi, I'm Youssef. I work on a production social live-streaming app, and I've built 20+
+            Flutter apps across e-commerce, AI, food-tech and fashion, plus open-source tools that
+            help Flutter teams ship faster and better apps.
           </p>
-          <div class="hero-actions">
-            <a class="btn" href="cv/Youssef_Belal_CV.pdf" download>Download CV</a>
-            <a class="btn btn-ghost" href="https://github.com/youssef336">GitHub</a>
-            <a class="btn btn-ghost" href="https://www.linkedin.com/in/youssef-belal-509385294/"
-              >LinkedIn</a
-            >
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#work">See my work <span class="arrow">→</span></a>
+            <a class="btn btn-ghost" href="cv/Youssef_Belal_CV.pdf" download>Download CV</a>
           </div>
-          <ul class="stats">
-            <li><strong>6 mo</strong><span>production Flutter</span></li>
-            <li><strong>20+</strong><span>Flutter apps</span></li>
-            <li><strong>12</strong><span>open-source tools</span></li>
-            <li><strong>13</strong><span>APKs to try</span></li>
+          <ul class="stats reveal">
+            <li><strong data-count="90" data-suffix="+">90+</strong><span>merged PRs in production</span></li>
+            <li><strong data-count="20" data-suffix="+">20+</strong><span>Flutter apps</span></li>
+            <li><strong data-count="12">12</strong><span>open-source tools</span></li>
+            <li><strong data-count="9">9</strong><span>languages shipped</span></li>
           </ul>
         </div>
-        <img class="hero-photo" src="images/profile.jpg" alt="Youssef Belal" />
-      </section>
 
-      <section class="section container" id="experience">
-        <h2>Experience</h2>
-        <div class="timeline">
-          <article class="job">
-            <div class="job-head">
-              <h3>Software Developer (Flutter) · ViBE ZO</h3>
-              <span class="when">Apr 2026 – Present</span>
+        <div class="hero-visual reveal">
+          <div class="editor tilt">
+            <div class="editor-bar">
+              <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+              <span class="editor-file">lib/youssef.dart</span>
+              <button class="reload" type="button" id="hot-reload" aria-label="Hot reload">⚡ Hot reload</button>
             </div>
-            <p class="job-sub">Social live-streaming app for iOS and Android</p>
-            <ul>
-              <li>
-                Develop and ship features for live broadcasts, short-form video, real-time chat and
-                gifting, an in-app wallet and live battles between hosts.
-              </li>
-              <li>Own features end to end, from API integration and state management to UI.</li>
-              <li>
-                Merged 90+ pull requests in 6 months (about 20 features and 30 bug fixes) and
-                contributed to 6 versioned app releases.
-              </li>
-              <li>Improve performance, startup time and stability on Android and iOS.</li>
-              <li>Maintain the app in 9 languages, including full Arabic right-to-left support.</li>
-              <li>
-                Work in a review-driven team flow: pull requests, code review, automated tests,
-                static analysis and staged releases.
-              </li>
-            </ul>
-          </article>
-          <article class="job">
-            <div class="job-head">
-              <h3>Dialer Manager / Data Analyst · Exelevate</h3>
-              <span class="when">2025 · Cairo</span>
-            </div>
-            <ul>
-              <li>Automated business reporting with Python, pandas and NumPy.</li>
-              <li>Cleaned and validated large datasets to produce operational insights.</li>
-            </ul>
-          </article>
-          <article class="job">
-            <div class="job-head">
-              <h3>HR Member &amp; Project Contributor · Youth Leaders Foundation (YLY)</h3>
-              <span class="when">2026 – Present · Cairo</span>
-            </div>
-            <ul>
-              <li>
-                Built <a href="https://github.com/youssef336/YLY-web">Team Pulse</a>, a bilingual
-                (English/Arabic) team-performance tracker with editions for four committees:
-                Next.js, TypeScript, offline-first PWA, Excel export.
-              </li>
-            </ul>
-          </article>
+<pre class="code" aria-label="Code card describing Youssef"><code><span class="k">class</span> <span class="t">Youssef</span> <span class="k">extends</span> <span class="t">FlutterDeveloper</span> {
+  <span class="k">final</span> location = <span class="s">'Cairo, Egypt'</span>;
+  <span class="k">final</span> stack = [<span class="s">'Flutter'</span>, <span class="s">'Riverpod'</span>, <span class="s">'BLoC'</span>,
+    <span class="s">'Firebase'</span>, <span class="s">'Supabase'</span>, <span class="s">'Gemini'</span>];
+
+  <span class="m">@override</span>
+  <span class="t">Widget</span> <span class="f">build</span>(<span class="t">BuildContext</span> context) =&gt;
+      <span class="t">App</span>(
+        fast: <span class="k">true</span>,
+        rtl: <span class="k">true</span>,       <span class="c">// 9 languages</span>
+        tested: <span class="k">true</span>,
+        shipped: <span class="k">true</span>,
+      );
+}<span class="caret"></span></code></pre>
+            <p class="reload-log mono" id="reload-log" aria-live="polite"></p>
+          </div>
+          <figure class="photo-card">
+            <img src="images/profile.jpg" alt="Youssef Belal" width="480" height="640" />
+            <figcaption><span class="dot"></span>Building in Cairo</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section class="section container" id="projects">
-        <h2>Featured projects</h2>
-        <div class="featured">
-          <article class="project">
-            <img src="images/mysterybag_screens.jpg" alt="MysteryBag app screens: home, bag details, AI food assistant" class="project-img screens" />
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Flutter</span><span>Dart</span><span>Riverpod</span><span>BLoC</span><span>Clean Architecture</span><span>Firebase</span><span>Supabase</span><span>Gemini AI</span><span>TensorFlow Lite</span><span>ML Kit</span><span>go_router</span><span>Dio</span><span>Arabic RTL</span><span>GitHub Actions</span><span>Rive</span>
+          <span>Flutter</span><span>Dart</span><span>Riverpod</span><span>BLoC</span><span>Clean Architecture</span><span>Firebase</span><span>Supabase</span><span>Gemini AI</span><span>TensorFlow Lite</span><span>ML Kit</span><span>go_router</span><span>Dio</span><span>Arabic RTL</span><span>GitHub Actions</span><span>Rive</span>
+        </div>
+      </div>
+
+      <!-- WORK -->
+      <section class="section container" id="work">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="slash">//</span> 01 · selected work</p>
+          <h2>Apps I've designed, built and shipped.</h2>
+        </div>
+
+        <!-- Flagship -->
+        <article class="flagship card spot reveal">
+          <div class="flagship-copy">
+            <p class="flag-meta"><span class="badge badge-live"><span class="dot"></span>In production</span><span class="mono muted">Social live-streaming</span></p>
+            <h3>ViBE ZO</h3>
+            <p class="sub">Software Developer (Flutter) · Apr 2026 – Present</p>
+            <p>
+              A social live-streaming app for iOS and Android. I develop and ship features for live
+              broadcasts, short-form video, real-time chat and gifting, an in-app wallet and live
+              battles between hosts — end to end, from API integration and state management to UI.
+            </p>
+            <ul class="tags">
+              <li>Flutter</li><li>Dart</li><li>Riverpod</li><li>go_router</li><li>WebRTC</li><li>Socket.IO</li><li>9 languages · RTL</li>
+            </ul>
+            <div class="mini-stats">
+              <div><strong>90+</strong><span>PRs merged</span></div>
+              <div><strong>~20</strong><span>features</span></div>
+              <div><strong>~30</strong><span>bug fixes</span></div>
+              <div><strong>6</strong><span>releases</span></div>
+            </div>
+          </div>
+          <div class="flagship-visual" aria-hidden="true">
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <div class="live-screen">
+                <div class="live-top">
+                  <span class="live-host"><span class="avatar"></span><b>host</b></span>
+                  <span class="live-badge">LIVE</span>
+                  <span class="live-viewers">👁 2.4k</span>
+                </div>
+                <div class="pk">
+                  <div class="pk-bar"><span class="pk-a"></span><span class="pk-b"></span></div>
+                  <div class="pk-labels"><span>PK</span><span class="mono">00:42</span></div>
+                </div>
+                <div class="hearts"><i>❤</i><i>💙</i><i>❤</i><i>✨</i><i>💙</i><i>❤</i></div>
+                <ul class="comments">
+                  <li><b>sara</b> this is fire 🔥</li>
+                  <li><b>omar</b> sent a 🌹 gift</li>
+                  <li><b>lina</b> مساء الخير</li>
+                </ul>
+                <div class="gift-toast">🎁 <b>Nour</b> sent Galaxy ×3</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <div class="filters reveal" role="toolbar" aria-label="Filter projects">
+          <button class="chip is-active" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="ai">AI</button>
+          <button class="chip" type="button" data-filter="commerce">Commerce</button>
+          <button class="chip" type="button" data-filter="realtime">Real-time</button>
+          <button class="chip" type="button" data-filter="apk">Try the APK</button>
+        </div>
+
+        <div class="projects">
+          <article class="project card spot featured reveal" data-tags="ai commerce">
+            <div class="project-media"><img src="images/mysterybag_screens.jpg" alt="MysteryBag app screens: home, bag details, AI food assistant" loading="lazy" /></div>
             <div class="project-body">
               <p class="role">Team Leader &amp; Lead Flutter Developer</p>
               <h3>Xspire / MysteryBag</h3>
@@ -134,29 +218,16 @@
                 team; built the customer app and admin dashboard, a Gemini AI chatbot, an on-device
                 TensorFlow Lite food scanner, PayPal payments and reward points.
               </p>
-              <ul class="tags">
-                <li>Flutter</li>
-                <li>BLoC</li>
-                <li>Clean Architecture</li>
-                <li>Firebase</li>
-                <li>Supabase</li>
-                <li>Gemini</li>
-                <li>TensorFlow Lite</li>
-                <li>PayPal</li>
-              </ul>
+              <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Clean Architecture</li><li>Firebase</li><li>Supabase</li><li>Gemini</li><li>TensorFlow Lite</li><li>PayPal</li></ul>
               <div class="links">
-                <a href="https://github.com/youssef336/CiC_final_project">App source</a>
-                <a href="https://github.com/SeifAhmed444/xspire_dashboard">Dashboard source</a>
+                <a href="https://github.com/youssef336/CiC_final_project">App source ↗</a>
+                <a href="https://github.com/SeifAhmed444/xspire_dashboard">Dashboard source ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="project">
-            <img
-              src="images/fruitshub_screens.jpg"
-              alt="Fruits Hub app screens: home, cart, checkout"
-              class="project-img screens"
-            />
+          <article class="project card spot featured reveal" data-tags="commerce apk">
+            <div class="project-media"><img src="images/fruitshub_screens.jpg" alt="Fruits Hub app screens: home, cart, checkout" loading="lazy" /></div>
             <div class="project-body">
               <p class="role">Flutter Developer</p>
               <h3>Fruits Hub + Admin Dashboard</h3>
@@ -165,26 +236,18 @@
                 Arabic/English. The dashboard adds products, tracks live orders and publishes
                 coupons.
               </p>
-              <ul class="tags">
-                <li>Flutter</li>
-                <li>BLoC</li>
-                <li>Clean Architecture</li>
-                <li>Firestore</li>
-                <li>Supabase</li>
-                <li>PayPal</li>
-                <li>i18n</li>
-              </ul>
+              <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Clean Architecture</li><li>Firestore</li><li>Supabase</li><li>PayPal</li><li>i18n</li></ul>
               <div class="links">
                 <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/Fruits_Hub.apk">App APK</a>
                 <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/fruits_hub_dashboard.apk">Dashboard APK</a>
-                <a href="https://github.com/youssef336/Fruits_Hub">App source</a>
-                <a href="https://github.com/youssef336/fruits_hub_dashboard">Dashboard source</a>
+                <a href="https://github.com/youssef336/Fruits_Hub">App source ↗</a>
+                <a href="https://github.com/youssef336/fruits_hub_dashboard">Dashboard source ↗</a>
               </div>
             </div>
           </article>
 
-          <article class="project">
-            <img src="images/stylebox_screens.jpg" alt="StyleBox app screens: home, style scan, AI stylist" class="project-img screens" />
+          <article class="project card spot featured reveal" data-tags="ai commerce">
+            <div class="project-media"><img src="images/stylebox_screens.jpg" alt="StyleBox app screens: home, style scan, AI stylist" loading="lazy" /></div>
             <div class="project-body">
               <p class="role">Flutter Developer</p>
               <h3>StyleBox</h3>
@@ -192,26 +255,13 @@
                 Two-app platform for discounted surplus-clothes boxes: a customer app and a partner
                 app, with ML Kit clothing scanning and a Gemini AI stylist.
               </p>
-              <ul class="tags">
-                <li>Flutter</li>
-                <li>BLoC</li>
-                <li>Firebase</li>
-                <li>Supabase</li>
-                <li>ML Kit</li>
-                <li>Gemini</li>
-              </ul>
-              <div class="links">
-                <a href="https://github.com/youssef336/stylebox">Source</a>
-              </div>
+              <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Firebase</li><li>Supabase</li><li>ML Kit</li><li>Gemini</li></ul>
+              <div class="links"><a href="https://github.com/youssef336/stylebox">Source ↗</a></div>
             </div>
           </article>
 
-          <article class="project">
-            <img
-              src="images/fashion_dashboard.png"
-              alt="Fashion admin app"
-              class="project-img contain"
-            />
+          <article class="project card spot featured reveal" data-tags="commerce apk">
+            <div class="project-media contain"><img src="images/fashion_dashboard.png" alt="Fashion admin app" loading="lazy" /></div>
             <div class="project-body">
               <p class="role">Flutter Developer</p>
               <h3>Fashion Store + Admin</h3>
@@ -219,324 +269,362 @@
                 Storefront with credit-card checkout, and an admin app with products on Supabase
                 Storage, FCM push notifications and Cloud Functions.
               </p>
-              <ul class="tags">
-                <li>Flutter</li>
-                <li>BLoC</li>
-                <li>Firebase</li>
-                <li>Cloud Functions</li>
-                <li>FCM</li>
-                <li>Supabase</li>
-              </ul>
+              <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Firebase</li><li>Cloud Functions</li><li>FCM</li><li>Supabase</li></ul>
               <div class="links">
                 <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/fashion_app.apk">Store APK</a>
                 <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/fashion_dashboard.apk">Admin APK</a>
-                <a href="https://github.com/youssef336/fashion_app">Store source</a>
-                <a href="https://github.com/youssef336/fashion_dashboard">Admin source</a>
+                <a href="https://github.com/youssef336/fashion_app">Store source ↗</a>
+                <a href="https://github.com/youssef336/fashion_dashboard">Admin source ↗</a>
               </div>
             </div>
           </article>
+
+          <!-- Smaller apps -->
+          <article class="app card spot reveal" data-tags="commerce apk">
+            <div class="app-icon"><img src="images/StyleSphere.png" alt="" loading="lazy" /></div>
+            <h3>StyleSphere</h3>
+            <p>Fashion store: video runway, Rive login, Firebase auth.</p>
+            <div class="links">
+              <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/StyleSphere.apk">APK</a>
+              <a href="https://github.com/youssef336/StyleSphere">Source ↗</a>
+            </div>
+          </article>
+          <article class="app card spot reveal" data-tags="ai apk">
+            <div class="app-icon"><img src="images/AI_chatgpt.png" alt="" loading="lazy" /></div>
+            <h3>AI Chat</h3>
+            <p>Gemini 2.5 Flash chat via Firebase AI Logic, with local history.</p>
+            <div class="links">
+              <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/AI_chatgpt.apk">APK</a>
+              <a href="https://github.com/youssef336/AI_chatgpt">Source ↗</a>
+            </div>
+          </article>
+          <article class="app card spot reveal" data-tags="realtime apk">
+            <div class="app-icon"><img src="images/Chat_app.png" alt="" loading="lazy" /></div>
+            <h3>Scholar Chat</h3>
+            <p>Real-time group chat with Firebase Auth and Firestore.</p>
+            <div class="links">
+              <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/Chat_app.apk">APK</a>
+              <a href="https://github.com/youssef336/Chat_app">Source ↗</a>
+            </div>
+          </article>
+          <article class="app card spot reveal" data-tags="apk">
+            <div class="app-icon"><img src="images/Bookly_app.png" alt="" loading="lazy" /></div>
+            <h3>Bookly</h3>
+            <p>Google Books discovery: Clean Architecture, Dio, go_router.</p>
+            <div class="links">
+              <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/Bookly_app.apk">APK</a>
+              <a href="https://github.com/youssef336/Bookly_app">Source ↗</a>
+            </div>
+          </article>
+          <article class="app card spot reveal" data-tags="realtime apk">
+            <div class="app-icon"><img src="images/Map.png" alt="" loading="lazy" /></div>
+            <h3>Route Planner</h3>
+            <p>Google Maps pickup and destination with OSRM driving routes.</p>
+            <div class="links">
+              <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/Map.apk">APK</a>
+              <a href="https://github.com/youssef336/Map">Source ↗</a>
+            </div>
+          </article>
+          <article class="app card spot reveal" data-tags="commerce apk">
+            <div class="app-icon"><img src="images/Coffee_app.png" alt="" loading="lazy" /></div>
+            <h3>Coffee Menu</h3>
+            <p>Animated drinks menu: Rive splash and a 3D-style carousel.</p>
+            <div class="links">
+              <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/Coffee_app.apk">APK</a>
+              <a href="https://github.com/youssef336/Coffee_app">Source ↗</a>
+            </div>
+          </article>
+          <article class="app card spot reveal" data-tags="realtime apk">
+            <div class="app-icon"><img src="images/weather.png" alt="" loading="lazy" /></div>
+            <h3>Weather</h3>
+            <p>City search and forecast with a weather-driven theme.</p>
+            <div class="links">
+              <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/weather_app.apk">APK</a>
+              <a href="https://github.com/youssef336/Weather_app">Source ↗</a>
+            </div>
+          </article>
+          <article class="app card spot reveal" data-tags="realtime apk">
+            <div class="app-icon"><img src="images/news_app.png" alt="" loading="lazy" /></div>
+            <h3>NewsCloud</h3>
+            <p>Headlines by category with Dio and an in-app WebView.</p>
+            <div class="links">
+              <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/news_app.apk">APK</a>
+              <a href="https://github.com/youssef336/news_app">Source ↗</a>
+            </div>
+          </article>
+          <article class="app card spot reveal" data-tags="apk">
+            <div class="app-icon"><img src="images/notes_app.png" alt="" loading="lazy" /></div>
+            <h3>Notes</h3>
+            <p>Offline-first colour-coded notes with Hive and Cubit.</p>
+            <div class="links">
+              <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/notes_app.apk">APK</a>
+              <a href="https://github.com/youssef336/notes_app">Source ↗</a>
+            </div>
+          </article>
         </div>
+        <p class="note reveal">APKs are Android builds. You may need to allow “Install from unknown sources”.</p>
       </section>
 
+      <!-- EXPERIENCE -->
+      <section class="section container" id="experience">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="slash">//</span> 02 · experience</p>
+          <h2>Where I've been shipping.</h2>
+        </div>
+        <ol class="timeline">
+          <li class="job reveal">
+            <div class="job-when mono">Apr 2026 — Present</div>
+            <div class="job-card card spot">
+              <h3>Software Developer (Flutter) <span class="at">@ ViBE ZO</span></h3>
+              <p class="job-sub">Social live-streaming app for iOS and Android</p>
+              <ul>
+                <li>Develop and ship features for live broadcasts, short-form video, real-time chat and gifting, an in-app wallet and live battles between hosts.</li>
+                <li>Own features end to end, from API integration and state management to UI.</li>
+                <li>Merged 90+ pull requests in 6 months (about 20 features and 30 bug fixes) and contributed to 6 versioned app releases.</li>
+                <li>Improve performance, startup time and stability on Android and iOS.</li>
+                <li>Maintain the app in 9 languages, including full Arabic right-to-left support.</li>
+                <li>Work in a review-driven team flow: pull requests, code review, automated tests, static analysis and staged releases.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job reveal">
+            <div class="job-when mono">2026 — Present</div>
+            <div class="job-card card spot">
+              <h3>HR Member &amp; Project Contributor <span class="at">@ Youth Leaders Foundation (YLY)</span></h3>
+              <p class="job-sub">Cairo</p>
+              <ul>
+                <li>Built <a href="https://github.com/youssef336/YLY-web">Team Pulse</a>, a bilingual (English/Arabic) team-performance tracker with editions for four committees: Next.js, TypeScript, offline-first PWA, Excel export.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="job reveal">
+            <div class="job-when mono">2025</div>
+            <div class="job-card card spot">
+              <h3>Dialer Manager / Data Analyst <span class="at">@ Exelevate</span></h3>
+              <p class="job-sub">Cairo</p>
+              <ul>
+                <li>Automated business reporting with Python, pandas and NumPy.</li>
+                <li>Cleaned and validated large datasets to produce operational insights.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- OPEN SOURCE -->
       <section class="section container" id="open-source">
-        <h2>Open-source Flutter tools</h2>
-        <p class="section-lead">
-          Tools I built for any Flutter project: performance, code quality, testing, accessibility,
-          localization and app size. Nine of them are
-          <a href="https://pub.dev/packages/flutter_quality_ratchet">published on pub.dev</a>.
-        </p>
-        <div class="tools">
-          <a class="tool" href="https://pub.dev/packages/flutter_perf_lints">
-            <h3>flutter_perf_lints</h3>
-            <p>Analyzer plugin: 7 performance lint rules with quick fixes.</p>
-          </a>
-          <a class="tool" href="https://pub.dev/packages/flutter_quality_ratchet">
-            <h3>flutter_quality_ratchet</h3>
-            <p>CLI + GitHub Action: freeze old debt, keep new code clean.</p>
-          </a>
-          <a class="tool" href="https://pub.dev/packages/flutter_perf_hud">
-            <h3>flutter_perf_hud</h3>
-            <p>In-app HUD: FPS, jank, memory, oversized images, rebuilds.</p>
-          </a>
-          <a class="tool" href="https://pub.dev/packages/flutter_startup_tracer">
-            <h3>flutter_startup_tracer</h3>
-            <p>Measures every startup phase up to the first frame.</p>
-          </a>
-          <a class="tool" href="https://pub.dev/packages/flutter_screenshot_matrix">
-            <h3>flutter_screenshot_matrix</h3>
-            <p>Screenshots across devices × locales × themes, with an HTML gallery.</p>
-          </a>
-          <a class="tool" href="https://pub.dev/packages/flutter_a11y_check">
-            <h3>flutter_a11y_check</h3>
-            <p>One-line accessibility audit inside widget tests.</p>
-          </a>
-          <a class="tool" href="https://pub.dev/packages/flutter_l10n_watch">
-            <h3>flutter_l10n_watch</h3>
-            <p>Missing, unused and broken translations, plus RTL smells.</p>
-          </a>
-          <a class="tool" href="https://pub.dev/packages/flutter_api_contract">
-            <h3>flutter_api_contract</h3>
-            <p>Catches drift between Dart models and the OpenAPI schema.</p>
-          </a>
-          <a class="tool" href="https://pub.dev/packages/flutter_unused_code">
-            <h3>flutter_unused_code</h3>
-            <p>Finds dead files, classes and members via a real reference graph.</p>
-          </a>
-          <a class="tool" href="https://github.com/youssef336/flutter-app-size-budget">
-            <h3>flutter-app-size-budget</h3>
-            <p>GitHub Action: app-size diff on every PR, fails over budget.</p>
-          </a>
-          <a class="tool" href="https://youssef336.github.io/flutter-deps-watch/">
-            <h3>flutter-deps-watch</h3>
-            <p>Web app: outdated, breaking and vulnerable packages.</p>
-          </a>
-          <a class="tool" href="https://youssef336.github.io/flutter-assets-watch/">
-            <h3>flutter-assets-watch</h3>
-            <p>Web app: heavy images, unused assets and what grows the APK.</p>
-          </a>
-        </div>
-      </section>
-
-      <section class="section container" id="apps">
-        <h2>More apps to try</h2>
-        <p class="section-lead">
-          Android builds you can install. You may need to allow “Install from unknown sources”.
-        </p>
-        <div class="apps">
-          <article class="app">
-            <img src="images/StyleSphere.png" alt="" />
-            <div>
-              <h3>StyleSphere</h3>
-              <p>Fashion store: video runway, Rive login, Firebase auth.</p>
-              <div class="links">
-                <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/StyleSphere.apk">APK</a>
-                <a href="https://github.com/youssef336/StyleSphere">Source</a>
-              </div>
-            </div>
-          </article>
-          <article class="app">
-            <img src="images/AI_chatgpt.png" alt="" />
-            <div>
-              <h3>AI Chat</h3>
-              <p>Gemini 2.5 Flash chat via Firebase AI Logic, with local history.</p>
-              <div class="links">
-                <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/AI_chatgpt.apk">APK</a>
-                <a href="https://github.com/youssef336/AI_chatgpt">Source</a>
-              </div>
-            </div>
-          </article>
-          <article class="app">
-            <img src="images/Chat_app.png" alt="" />
-            <div>
-              <h3>Scholar Chat</h3>
-              <p>Real-time group chat with Firebase Auth and Firestore.</p>
-              <div class="links">
-                <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/Chat_app.apk">APK</a>
-                <a href="https://github.com/youssef336/Chat_app">Source</a>
-              </div>
-            </div>
-          </article>
-          <article class="app">
-            <img src="images/Bookly_app.png" alt="" />
-            <div>
-              <h3>Bookly</h3>
-              <p>Google Books discovery: Clean Architecture, Dio, go_router.</p>
-              <div class="links">
-                <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/Bookly_app.apk">APK</a>
-                <a href="https://github.com/youssef336/Bookly_app">Source</a>
-              </div>
-            </div>
-          </article>
-          <article class="app">
-            <img src="images/Map.png" alt="" />
-            <div>
-              <h3>Route Planner</h3>
-              <p>Google Maps pickup and destination with OSRM driving routes.</p>
-              <div class="links">
-                <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/Map.apk">APK</a>
-                <a href="https://github.com/youssef336/Map">Source</a>
-              </div>
-            </div>
-          </article>
-          <article class="app">
-            <img src="images/Coffee_app.png" alt="" />
-            <div>
-              <h3>Coffee Menu</h3>
-              <p>Animated drinks menu: Rive splash and a 3D-style carousel.</p>
-              <div class="links">
-                <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/Coffee_app.apk">APK</a>
-                <a href="https://github.com/youssef336/Coffee_app">Source</a>
-              </div>
-            </div>
-          </article>
-          <article class="app">
-            <img src="images/weather.png" alt="" />
-            <div>
-              <h3>Weather</h3>
-              <p>City search and forecast with a weather-driven theme.</p>
-              <div class="links">
-                <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/weather_app.apk">APK</a>
-                <a href="https://github.com/youssef336/Weather_app">Source</a>
-              </div>
-            </div>
-          </article>
-          <article class="app">
-            <img src="images/news_app.png" alt="" />
-            <div>
-              <h3>NewsCloud</h3>
-              <p>Headlines by category with Dio and an in-app WebView.</p>
-              <div class="links">
-                <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/news_app.apk">APK</a>
-                <a href="https://github.com/youssef336/news_app">Source</a>
-              </div>
-            </div>
-          </article>
-          <article class="app">
-            <img src="images/notes_app.png" alt="" />
-            <div>
-              <h3>Notes</h3>
-              <p>Offline-first colour-coded notes with Hive and Cubit.</p>
-              <div class="links">
-                <a class="apk" href="https://github.com/youssef336/portfolio/releases/download/apps/notes_app.apk">APK</a>
-                <a href="https://github.com/youssef336/notes_app">Source</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="section container" id="skills">
-        <h2>Skills</h2>
-        <div class="skills">
-          <div>
-            <h3>Mobile</h3>
-            <ul class="tags">
-              <li>Flutter</li>
-              <li>Dart</li>
-              <li>Android</li>
-              <li>iOS</li>
-              <li>Kotlin</li>
-              <li>Responsive UI</li>
-              <li>Rive</li>
-              <li>Google Maps</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Architecture &amp; state</h3>
-            <ul class="tags">
-              <li>Riverpod</li>
-              <li>BLoC / Cubit</li>
-              <li>Provider</li>
-              <li>Clean Architecture</li>
-              <li>SOLID</li>
-              <li>get_it</li>
-              <li>go_router</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Backend &amp; data</h3>
-            <ul class="tags">
-              <li>REST APIs</li>
-              <li>Dio</li>
-              <li>Firebase</li>
-              <li>Firestore</li>
-              <li>Cloud Functions</li>
-              <li>FCM</li>
-              <li>Supabase</li>
-              <li>Hive</li>
-              <li>OpenAPI</li>
-            </ul>
-          </div>
-          <div>
-            <h3>AI &amp; integrations</h3>
-            <ul class="tags">
-              <li>Gemini API</li>
-              <li>TensorFlow Lite</li>
-              <li>ML Kit</li>
-              <li>PayPal</li>
-              <li>Google / Facebook Sign-In</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Quality</h3>
-            <ul class="tags">
-              <li>Unit &amp; widget tests</li>
-              <li>Golden tests</li>
-              <li>Static analysis</li>
-              <li>Custom lints</li>
-              <li>Profiling</li>
-              <li>Accessibility</li>
-              <li>Arabic RTL / i18n</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Tools &amp; web</h3>
-            <ul class="tags">
-              <li>Git</li>
-              <li>GitHub Actions</li>
-              <li>CI/CD</li>
-              <li>Postman</li>
-              <li>Figma</li>
-              <li>Next.js</li>
-              <li>TypeScript</li>
-              <li>Python</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section container two-col" id="education">
-        <div>
-          <h2>Education</h2>
-          <p>
-            <strong>Bachelor of Business Technology</strong><br />
-            Canadian International College (CIC), Cairo · 2026 · GPA 3.01
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="slash">//</span> 03 · open source</p>
+          <h2>Tools I built for every Flutter team.</h2>
+          <p class="section-lead">
+            Performance, code quality, testing, accessibility, localization and app size. Nine are
+            published on pub.dev — copy the install line and try one.
           </p>
         </div>
-        <div>
-          <h2>Certifications</h2>
-          <ul class="plain">
-            <li>Sprints x Microsoft Summer Camp: Mobile Development (40 h)</li>
-            <li>Android Development: Beginner to Advanced</li>
-            <li>Flutter Development Training</li>
-            <li>Firebase Fundamentals</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section container roadmaps" id="roadmaps">
-        <h2>Learning roadmaps</h2>
-        <p class="section-lead">
-          Beginner-friendly paths with Arabic and English courses, docs and a project per phase.
-          <a href="roadmaps/">All roadmaps</a>
-        </p>
         <div class="tools">
-          <a class="tool" href="https://data-analysis-roadmap.youssef336.workers.dev/">
+          <article class="tool card spot reveal">
+            <span class="tool-kind">lint</span>
+            <h3><a href="https://pub.dev/packages/flutter_perf_lints">flutter_perf_lints</a></h3>
+            <p>Analyzer plugin: 7 performance lint rules with quick fixes.</p>
+            <button class="cmd" type="button" data-copy="flutter pub add --dev flutter_perf_lints"><span>$</span> flutter pub add --dev flutter_perf_lints</button>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">ci</span>
+            <h3><a href="https://pub.dev/packages/flutter_quality_ratchet">flutter_quality_ratchet</a></h3>
+            <p>CLI + GitHub Action: freeze old debt, keep new code clean.</p>
+            <button class="cmd" type="button" data-copy="flutter pub add --dev flutter_quality_ratchet"><span>$</span> flutter pub add --dev flutter_quality_ratchet</button>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">perf</span>
+            <h3><a href="https://pub.dev/packages/flutter_perf_hud">flutter_perf_hud</a></h3>
+            <p>In-app HUD: FPS, jank, memory, oversized images, rebuilds.</p>
+            <button class="cmd" type="button" data-copy="flutter pub add flutter_perf_hud"><span>$</span> flutter pub add flutter_perf_hud</button>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">perf</span>
+            <h3><a href="https://pub.dev/packages/flutter_startup_tracer">flutter_startup_tracer</a></h3>
+            <p>Measures every startup phase up to the first frame.</p>
+            <button class="cmd" type="button" data-copy="flutter pub add flutter_startup_tracer"><span>$</span> flutter pub add flutter_startup_tracer</button>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">test</span>
+            <h3><a href="https://pub.dev/packages/flutter_screenshot_matrix">flutter_screenshot_matrix</a></h3>
+            <p>Screenshots across devices × locales × themes, with an HTML gallery.</p>
+            <button class="cmd" type="button" data-copy="flutter pub add --dev flutter_screenshot_matrix"><span>$</span> flutter pub add --dev flutter_screenshot_matrix</button>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">a11y</span>
+            <h3><a href="https://pub.dev/packages/flutter_a11y_check">flutter_a11y_check</a></h3>
+            <p>One-line accessibility audit inside widget tests.</p>
+            <button class="cmd" type="button" data-copy="flutter pub add --dev flutter_a11y_check"><span>$</span> flutter pub add --dev flutter_a11y_check</button>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">i18n</span>
+            <h3><a href="https://pub.dev/packages/flutter_l10n_watch">flutter_l10n_watch</a></h3>
+            <p>Missing, unused and broken translations, plus RTL smells.</p>
+            <button class="cmd" type="button" data-copy="flutter pub add --dev flutter_l10n_watch"><span>$</span> flutter pub add --dev flutter_l10n_watch</button>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">api</span>
+            <h3><a href="https://pub.dev/packages/flutter_api_contract">flutter_api_contract</a></h3>
+            <p>Catches drift between Dart models and the OpenAPI schema.</p>
+            <button class="cmd" type="button" data-copy="flutter pub add --dev flutter_api_contract"><span>$</span> flutter pub add --dev flutter_api_contract</button>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">clean</span>
+            <h3><a href="https://pub.dev/packages/flutter_unused_code">flutter_unused_code</a></h3>
+            <p>Finds dead files, classes and members via a real reference graph.</p>
+            <button class="cmd" type="button" data-copy="flutter pub add --dev flutter_unused_code"><span>$</span> flutter pub add --dev flutter_unused_code</button>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">action</span>
+            <h3><a href="https://github.com/youssef336/flutter-app-size-budget">flutter-app-size-budget</a></h3>
+            <p>GitHub Action: app-size diff on every PR, fails over budget.</p>
+            <a class="cmd cmd-link" href="https://github.com/youssef336/flutter-app-size-budget"><span>↗</span> View on GitHub</a>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">web</span>
+            <h3><a href="https://youssef336.github.io/flutter-deps-watch/">flutter-deps-watch</a></h3>
+            <p>Web app: outdated, breaking and vulnerable packages.</p>
+            <a class="cmd cmd-link" href="https://youssef336.github.io/flutter-deps-watch/"><span>↗</span> Open the app</a>
+          </article>
+          <article class="tool card spot reveal">
+            <span class="tool-kind">web</span>
+            <h3><a href="https://youssef336.github.io/flutter-assets-watch/">flutter-assets-watch</a></h3>
+            <p>Web app: heavy images, unused assets and what grows the APK.</p>
+            <a class="cmd cmd-link" href="https://youssef336.github.io/flutter-assets-watch/"><span>↗</span> Open the app</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="section container" id="skills">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="slash">//</span> 04 · skills</p>
+          <h2>The toolbox.</h2>
+        </div>
+        <div class="skills">
+          <div class="skill card spot reveal">
+            <span class="skill-ico">📱</span>
+            <h3>Mobile</h3>
+            <ul class="tags"><li>Flutter</li><li>Dart</li><li>Android</li><li>iOS</li><li>Kotlin</li><li>Responsive UI</li><li>Rive</li><li>Google Maps</li></ul>
+          </div>
+          <div class="skill card spot reveal">
+            <span class="skill-ico">🧱</span>
+            <h3>Architecture &amp; state</h3>
+            <ul class="tags"><li>Riverpod</li><li>BLoC / Cubit</li><li>Provider</li><li>Clean Architecture</li><li>SOLID</li><li>get_it</li><li>go_router</li></ul>
+          </div>
+          <div class="skill card spot reveal">
+            <span class="skill-ico">🗄️</span>
+            <h3>Backend &amp; data</h3>
+            <ul class="tags"><li>REST APIs</li><li>Dio</li><li>Firebase</li><li>Firestore</li><li>Cloud Functions</li><li>FCM</li><li>Supabase</li><li>Hive</li><li>OpenAPI</li></ul>
+          </div>
+          <div class="skill card spot reveal">
+            <span class="skill-ico">🤖</span>
+            <h3>AI &amp; integrations</h3>
+            <ul class="tags"><li>Gemini API</li><li>TensorFlow Lite</li><li>ML Kit</li><li>PayPal</li><li>Google / Facebook Sign-In</li></ul>
+          </div>
+          <div class="skill card spot reveal">
+            <span class="skill-ico">✅</span>
+            <h3>Quality</h3>
+            <ul class="tags"><li>Unit &amp; widget tests</li><li>Golden tests</li><li>Static analysis</li><li>Custom lints</li><li>Profiling</li><li>Accessibility</li><li>Arabic RTL / i18n</li></ul>
+          </div>
+          <div class="skill card spot reveal">
+            <span class="skill-ico">🛠️</span>
+            <h3>Tools &amp; web</h3>
+            <ul class="tags"><li>Git</li><li>GitHub Actions</li><li>CI/CD</li><li>Postman</li><li>Figma</li><li>Next.js</li><li>TypeScript</li><li>Python</li></ul>
+          </div>
+        </div>
+
+        <div class="edu">
+          <div class="card spot reveal">
+            <p class="eyebrow small">Education</p>
+            <h3>Bachelor of Business Technology</h3>
+            <p class="muted">Canadian International College (CIC), Cairo · 2026 · GPA 3.01</p>
+          </div>
+          <div class="card spot reveal">
+            <p class="eyebrow small">Certifications</p>
+            <ul class="checks">
+              <li>Sprints x Microsoft Summer Camp: Mobile Development (40 h)</li>
+              <li>Android Development: Beginner to Advanced</li>
+              <li>Flutter Development Training</li>
+              <li>Firebase Fundamentals</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROADMAPS -->
+      <section class="section container" id="roadmaps">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="slash">//</span> 05 · roadmaps</p>
+          <h2>Free paths I made for beginners.</h2>
+          <p class="section-lead">
+            Arabic and English courses, docs and a project per phase.
+            <a href="roadmaps/">All roadmaps →</a>
+          </p>
+        </div>
+        <div class="roadmaps">
+          <a class="roadmap card spot reveal" href="https://data-analysis-roadmap.youssef336.workers.dev/">
+            <span class="phases mono">8 phases</span>
             <h3>Data Analyst Roadmap</h3>
-            <p>Excel, Statistics, SQL, Python, Power BI, business domain and portfolio. 8 phases.</p>
+            <p>Excel, Statistics, SQL, Python, Power BI, business domain and portfolio.</p>
+            <span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           </a>
-          <a class="tool" href="frappe-roadmap/">
+          <a class="roadmap card spot reveal" href="frappe-roadmap/">
+            <span class="phases mono">7 phases</span>
             <h3>Frappe / ERPNext Developer Roadmap</h3>
-            <p>Python, SQL, Git, web, ERP concepts, Frappe fundamentals and backend. 7 phases.</p>
+            <p>Python, SQL, Git, web, ERP concepts, Frappe fundamentals and backend.</p>
+            <span class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           </a>
         </div>
       </section>
 
-      <section class="section container contact" id="contact">
-        <h2>Let's work together</h2>
-        <p class="section-lead">Open to Flutter and mobile developer roles.</p>
-        <div class="hero-actions">
-          <a class="btn" href="mailto:youssefbelal2004@gmail.com">youssefbelal2004@gmail.com</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/youssef-belal-509385294/"
-            >LinkedIn</a
-          >
-          <a class="btn btn-ghost" href="https://github.com/youssef336">GitHub</a>
+      <!-- CONTACT -->
+      <section class="section container" id="contact">
+        <div class="contact card reveal">
+          <p class="eyebrow"><span class="slash">//</span> 06 · contact</p>
+          <h2>Let's build something <span class="grad">people use.</span></h2>
+          <p class="section-lead">Open to Flutter and mobile developer roles. My inbox is open.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:youssefbelal2004@gmail.com">youssefbelal2004@gmail.com</a>
+            <button class="btn btn-ghost" type="button" data-copy="youssefbelal2004@gmail.com">Copy email</button>
+          </div>
+          <div class="socials">
+            <a href="https://github.com/youssef336" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/youssef-belal-509385294/" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+              LinkedIn
+            </a>
+            <a href="cv/Youssef_Belal_CV.pdf" download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              CV
+            </a>
+          </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer container">
-      <p>© 2026 Youssef Belal</p>
+      <p>© 2026 Youssef Belal · Built by hand, no framework.</p>
+      <p class="muted">Press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> to jump anywhere.</p>
     </footer>
+
+    <!-- Command palette -->
+    <div class="palette" id="palette" hidden>
+      <div class="palette-backdrop" data-close-palette></div>
+      <div class="palette-box" role="dialog" aria-modal="true" aria-label="Quick search">
+        <input id="palette-input" type="text" placeholder="Jump to… (work, tools, CV, email)" autocomplete="off" aria-label="Search" />
+        <ul id="palette-list" role="listbox"></ul>
+        <p class="palette-hint mono">↑↓ to move · Enter to open · Esc to close</p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js?v=4" defer></script>
   </body>
 </html>
