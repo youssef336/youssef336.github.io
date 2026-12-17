@@ -130,8 +130,12 @@
       function (entries) {
         entries.forEach(function (en) {
           if (en.isIntersecting) {
-            en.target.classList.add('in');
-            io.unobserve(en.target);
+            var el = en.target;
+            el.classList.add('in');
+            io.unobserve(el);
+            setTimeout(function () {
+              el.style.transitionDelay = '';
+            }, 1200);
           }
         });
       },
@@ -298,7 +302,7 @@
       canvas.width = W * dpr;
       canvas.height = H * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(90, (W * H) / 16000));
+      var n = Math.round(Math.min(W < 700 ? 40 : 90, (W * H) / 16000));
       pts = [];
       for (var i = 0; i < n; i++) {
         pts.push({
@@ -558,6 +562,82 @@
   /* ═════════ Motion pack ═════════ */
   var fine = window.matchMedia('(pointer: fine)').matches;
 
+  /* External links open in a new tab */
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  /* Whole cards are clickable: they open their main link */
+  document.querySelectorAll('.project, .app, .tool').forEach(function (card) {
+    var main = card.querySelector('h3 a') || card.querySelector('.links a:not(.apk)');
+    if (main) card.dataset.href = main.href;
+  });
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest('[data-href]');
+    if (!card || e.target.closest('a, button')) return;
+    if (window.getSelection && String(window.getSelection()).length) return;
+    window.open(card.dataset.href, '_blank', 'noopener');
+  });
+
+  /* Ink ripple, like Flutter's InkWell */
+  if (!reduce) {
+    document.addEventListener('pointerdown', function (e) {
+      var host = e.target.closest('.btn, .chip, .cmd, .icon-btn, .dock a, [data-href], .roadmap');
+      if (!host) return;
+      var r = host.getBoundingClientRect();
+      var size = Math.max(r.width, r.height) * 2.2;
+      var ink = document.createElement('span');
+      ink.className = 'ink';
+      ink.style.width = ink.style.height = size + 'px';
+      ink.style.left = e.clientX - r.left - size / 2 + 'px';
+      ink.style.top = e.clientY - r.top - size / 2 + 'px';
+      host.appendChild(ink);
+      setTimeout(function () {
+        ink.remove();
+      }, 700);
+    });
+  }
+
+  /* Small haptic tick on supported phones */
+  function buzz() {
+    if (navigator.vibrate && !fine) navigator.vibrate(8);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.dock a, [data-copy], .chip, #hot-reload')) buzz();
+  });
+
+  /* Mobile dock: active tab follows the section, hides while scrolling down fast */
+  var dock = document.getElementById('dock');
+  if (dock) {
+    var dockLinks = Array.prototype.slice.call(dock.querySelectorAll('a'));
+    var dockTargets = dockLinks.map(function (a) {
+      return a.getAttribute('href') === '#top'
+        ? document.querySelector('.hero')
+        : document.querySelector(a.getAttribute('href'));
+    });
+    var lastDockY = window.scrollY;
+    var setDock = function () {
+      var mid = window.innerHeight * 0.45;
+      var current = 0;
+      dockTargets.forEach(function (t, i) {
+        if (t && t.getBoundingClientRect().top <= mid) current = i;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        current = dockLinks.length - 1;
+      }
+      dockLinks.forEach(function (a, i) {
+        a.classList.toggle('on', i === current);
+      });
+      var y = window.scrollY;
+      if (y > lastDockY + 12 && y > 400) dock.classList.add('away');
+      else if (y < lastDockY - 6) dock.classList.remove('away');
+      lastDockY = y;
+    };
+    window.addEventListener('scroll', setDock, { passive: true });
+    setDock();
+  }
+
   /* Custom cursor: dot + lagging ring that grows and shows a label */
   var cursor = document.querySelector('.cursor');
   if (cursor && fine && !reduce) {
@@ -637,7 +717,7 @@
       }
     })();
   }
-  if (!reduce) {
+  if (!reduce && fine) {
     document.querySelectorAll('[data-scramble]').forEach(function (el) {
       var host = el.closest('.card') || el;
       host.addEventListener('pointerenter', function () {
